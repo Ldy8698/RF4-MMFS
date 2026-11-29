@@ -1,0 +1,45 @@
+{
+  "env": "dev",
+  "log": {
+    "level": "info",
+    "format": "text"
+  },
+  "launcher": {
+    "hosts_switch": false,
+    "game_region": "CN"
+  },
+  "sqlite": {
+    "path": "data/modserver.sqlite3"
+  },
+  "gateway": {
+    "login_addr": "127.0.0.1:443",
+    "login_compat_addr": "127.0.0.1:9443",
+    "realtime_addr": "127.0.0.1:9341",
+    "cert_file": "certs/server.crt",
+    "key_file": "certs/server.key",
+    "login_domain": "localhost",
+    "advertise_host": "127.0.0.1",
+    "advertise_port": 9341,
+    "obs_addr": "127.0.0.1:9501",
+    "tunnel": {
+      "addr": "127.0.0.1:9401"
+    }
+  },
+  "game": {
+    "obs_addr": "127.0.0.1:9502",
+    "tunnel": {
+      "addr": "127.0.0.1:9401"
+    },
+    "friction_mod": {
+      "enabled": true,
+      "feedback": false,
+      "main_drive_enabled": true,
+      "lock_enabled": true
+    }
+  },
+  "admin": {
+    "http_addr": "127.0.0.1:8080",
+    "obs_addr": "127.0.0.1:9503",
+    "username": "admin"
+  }
+}

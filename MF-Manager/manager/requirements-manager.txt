@@ -1,0 +1,4 @@
+-r requirements.txt
+PySide6-Essentials==6.8.3
+psutil==6.1.1
+typing-extensions==4.15.0

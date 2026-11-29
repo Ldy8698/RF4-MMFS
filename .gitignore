@@ -1,0 +1,56 @@
+# Workspaces, runtime data and generated outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.build/
+build/
+dist/
+bin/
+data/
+logs/
+.local/
+local-runtime/
+*.exe
+*.dll
+*.pyd
+*.zip
+*.rar
+*.log
+*.jsonl
+*.db
+*.sqlite*
+*.cap
+*.pem
+*.key
+*.pfx
+.env
+config.yaml
+Library/
+Temp/
+UserSettings/
+BundleGaugeClean/
+
+# Local-only inputs pending asset provenance review
+/tools/windows/assets/*.ico
+/MODServer/internal/gameserver/assets/config_wire/*.bin
+
+# Historical packet capture analyses with workstation references
+/MODServer/docs/analysis-inwater-evidence-packet-verification-2026-11-13.md
+
+# Additional local identity and game client formats
+*.p12
+*.crt
+*.cer
+*.dmp
+GameAssembly.*
+UnityPlayer.*
+
+# Phase 3 public scope: retain the existing player entry points only.
+/Modules/High-Pressure/*
+!/Modules/High-Pressure/README.md
+!/Modules/High-Pressure/RF4-HighPressure-MF-Module.zip
+/Modules/Fish-Fight-HUD/*
+!/Modules/Fish-Fight-HUD/README.md
+!/Modules/Fish-Fight-HUD/RF4-Fish-Fight-HUD-MF.zip
