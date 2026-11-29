@@ -17,27 +17,14 @@ RF4-MMFS 是面向 Russian Fishing 4 本地离线环境的社区 MOD 框架。MF
 2. 需要本地服务端时，解压 MODServer，在管理器的「设置」里选择服务端 `bin/launcher.exe`，再从管理器启动。
 3. 如需扩展功能，从下面的模块目录选择 ZIP，在管理器中打开「拓展模块 → 导入 ZIP」。
 
-## 可选模块目录
+## 拓展模块菜单
 
-可按需要单独安装、启用或停用。基础管理器可独立使用。
+以下模块按需安装。下载 ZIP 后，在 MF Manager 中选择「拓展模块 → 导入 ZIP」。
 
-<details>
-<summary>Fish Fight HUD · 实时搏鱼状态</summary>
-
-显示鱼的疲劳、体力与疲劳增长速率，支持 HUD 布局调整。
-
-[查看模块说明](Modules/Fish-Fight-HUD/README.md) · [下载 ZIP](Modules/Fish-Fight-HUD/RF4-Fish-Fight-HUD-MF.zip)
-
-</details>
-
-<details>
-<summary>High-Pressure · 高压搏鱼</summary>
-
-提供动态疲劳增幅、锁轮势能和装备附加磨损。完整功能需配合 RF4-MMFS MODServer。
-
-[查看模块说明](Modules/High-Pressure/README.md) · [下载 ZIP](Modules/High-Pressure/RF4-HighPressure-MF-Module.zip)
-
-</details>
+| 索引 | 模块 | 功能 | 运行要求 | 下载 |
+| :---: | :--- | :--- | :--- | :---: |
+| [001](Modules/Fish-Fight-HUD/README.md) | Fish Fight HUD | 实时显示鱼的疲劳、体力和疲劳增长速率，支持调整 HUD 布局。 | MF Manager | [ZIP](Modules/Fish-Fight-HUD/RF4-Fish-Fight-HUD-MF.zip) |
+| [002](Modules/High-Pressure/README.md) | High-Pressure | 提供锁轮势能、疲劳增幅和装备附加磨损。 | MF Manager；完整功能需配合 MODServer | [ZIP](Modules/High-Pressure/RF4-HighPressure-MF-Module.zip) |
 
 ## 开发与许可
 
