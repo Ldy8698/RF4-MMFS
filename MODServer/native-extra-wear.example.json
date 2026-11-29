@@ -1,0 +1,21 @@
+{
+  "base_washer_reference_oil_factor": 0.45,
+  "lock": {
+    "enabled": true,
+    "min_load": 0.6,
+    "life_rate": 0.00001,
+    "max_life_per_second": 0.00005,
+    "hold_ms": 400,
+    "ramp_ms": 1200,
+    "recovery_ms": 1200
+  },
+  "washer": {
+    "enabled": true,
+    "min_load": 0.3,
+    "life_rate": 0.00001,
+    "max_life_per_second": 0.00004,
+    "hold_ms": 500,
+    "ramp_ms": 900,
+    "recovery_ms": 900
+  }
+}

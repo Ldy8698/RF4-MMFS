@@ -1,0 +1,47 @@
+# 本地配置和证书
+config.yaml
+config.*.yaml
+!config.example.yaml
+*.crt
+*.key
+certs/
+
+# 构建产物
+/bin/
+/dist/
+*.exe
+
+# 本地数据库、日志和测试产物
+/data/
+data_*.sqlite3
+data_*.sqlite3-shm
+data_*.sqlite3-wal
+*.log
+logs/
+testdata/fixtures/
+
+# 可选协议语料
+internal/wiregen/testdata/corpus.jsonl.gz
+
+# 编辑器和操作系统文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 逆向资料（客户端文件/反编译产物/抓包），只留在本地，永不入库
+/ref/
+il2csharp_full
+
+tools/*
+!tools/*.ps1
+!tools/*.py
+!tools/genwire/
+!tools/doccheck/
+
+# 版本更新检测的本地状态
+/update_state.json
+
+# 镜像内的预置 Docker 配置
+!/docker/config.yaml
+/docker/.env
