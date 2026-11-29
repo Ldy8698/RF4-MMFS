@@ -20,7 +20,7 @@ RF4-MMFS 是面向 Russian Fishing 4 本地离线环境的社区 MOD 框架。MF
 
 ## 开发与许可
 
-Windows 工具链、组件构建和本地资源准备见[构建指南](docs/BUILD.md)。许可证与权限待核对项见[第三方声明](docs/THIRD-PARTY.md)。MODServer 源码基于 [RF4 Server Simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)，上游 [MIT 许可证](MODServer/LICENSE)随对应源码保留。各组件及素材的许可分别记录。
+Windows 工具链、组件构建和本地资源准备见[构建指南](docs/BUILD.md)。许可证与权限待核对项见[第三方声明](docs/THIRD-PARTY.md)。MODServer 源码基于 [RF4 Server Simulator](https://github.com/OpenFisherCommunity/rf4_server_simulator)，上游 [MIT 许可证](MODServer/LICENSE)随对应源码保留。MF Manager、MF Framework 与 C++ SDK 的已确认原创代码采用 [MIT](MF-Manager/LICENSE)。各组件及素材的许可分别记录。
 
 ## 公开发布准备
 

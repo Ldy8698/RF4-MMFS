@@ -4,7 +4,7 @@
 
 | 文件或组件 | 来源及作者证据 | 当前许可 | 公开源码 | 再分发二进制 | 授权证明与处理 |
 | --- | --- | --- | --- | --- | --- |
-| MF Manager、FrameworkHost、DataBus、Broker、C++ SDK | 维护版 MF 源树，贡献者和权属未逐一确认 | 未找到组件许可 | BLOCKED | BLOCKED | 需权利人确认原创范围、贡献者与组件许可证 |
+| MF Manager、FrameworkHost、DataBus、Broker、C++ SDK | 维护版 MF 源树与负责人确认 | 经确认的原创代码为 [MIT](MF-Manager/LICENSE) | 可，依 MIT 与声明范围 | 原创代码可，组合发行物依各依赖条件 | 第三方内容沿用各自条款 |
 | High-Pressure、Unity 构建脚本和 shader | 维护版高压源树，作者贡献未逐一确认 | 未找到组件许可 | 不在公开范围 | 新分发 BLOCKED | 现有 ZIP 保留。原创权利与 Unity 输出仍可单独补证 |
 | Fish Fight HUD、编辑器与打包适配 | 维护版 HUD 源树，作者贡献未逐一确认 | 未找到组件许可 | 不在公开范围 | 新分发 BLOCKED | 现有 ZIP 保留。图像和字体按独立权利核对 |
 | MODServer 已确认的上游源码 | OpenFisherCommunity／fish-localserver-simulate contributors | MIT | 可，保留声明 | 可，保留声明 | 上游与本地 LICENSE 一致适用其覆盖部分 |
@@ -35,7 +35,7 @@
 
 美术、商标、数据、Unity 组件和 Qt 二进制各自审查和记录，待权利人确认后再决定公开范围。
 
-## Phase 3 权属证据与范围
+## Phase 3 签认前的权属证据与范围
 
 | 组件或代码族 | 发现的传承与证据 | 待确认点 |
 | --- | --- | --- |
@@ -54,4 +54,4 @@ MIT 便于与 MODServer 上游协作，核心交付义务是保留版权和许�
 
 ## 负责人确认
 
-已收到负责人对授权和最终本地源码提交的确认。[确认记录](docs/OPEN-SOURCE-AUTHORIZATION.md#负责人确认与本地提交)注明提交边界。矩阵保留原始证据核查结果，组件许可证选择尚未指定。
+已收到负责人对授权和最终本地源码提交的确认。[确认记录](docs/OPEN-SOURCE-AUTHORIZATION.md#负责人确认与本地提交)注明提交边界。负责人随后选定 MF Manager、MF Framework 和 C++ SDK 的已确认原创代码采用 [MIT](MF-Manager/LICENSE)，并同意推送独立审查分支。历史核查行保留作来源记录。
