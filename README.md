@@ -24,7 +24,7 @@ RF4-MMFS 是面向 Russian Fishing 4 本地离线环境的社区 MOD 框架。MF
 | 索引 | 模块 | 功能 | 运行要求 | 下载 |
 | :---: | :--- | :--- | :--- | :---: |
 | [001](Modules/Fish-Fight-HUD/README.md) | Fish Fight HUD | 实时显示鱼的疲劳、体力和疲劳增长速率，支持调整 HUD 布局。 | MF Manager | [ZIP](Modules/Fish-Fight-HUD/RF4-Fish-Fight-HUD-MF.zip) |
-| [002](Modules/High-Pressure/README.md) | High-Pressure | 提供锁轮势能、疲劳增幅和装备附加磨损。 | MF Manager；完整功能需配合 MODServer | [ZIP](Modules/High-Pressure/RF4-HighPressure-MF-Module.zip) |
+| [002](Modules/High-Pressure/README.md) | High-Pressure 3.0.7 | 提供锁轮势能、疲劳增幅和装备附加磨损。 | MF Manager、支持 `STACK_20` 的 MODServer | [ZIP](Modules/High-Pressure/RF4-HighPressure-MF-Module-3.0.7.zip) |
 
 ## 开发与许可
 
