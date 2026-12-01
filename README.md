@@ -9,7 +9,7 @@ RF4-MMFS 是面向 Russian Fishing 4 本地离线环境的社区 MOD 框架。MF
 | 组件 | 功能与源码 | Windows x64 |
 | --- | --- | --- |
 | MF Manager / MF Framework | [管理器与 FrameworkHost](MF-Manager/manager) · [生产桥接](MF-Manager/bridge) · [C++ SDK](MF-Manager/sdk) | [下载管理器](https://github.com/Ldy8698/RF4-MMFS/releases/tag/MF-Manager-v1.0.0) |
-| MODServer | [Go 服务端](MODServer/internal) · [程序入口](MODServer/cmd) · [构建脚本](MODServer/build.ps1) · [配置模板](MODServer/config.example.yaml) | [下载服务端](https://github.com/Ldy8698/RF4-MMFS/releases/tag/MODServer-v1.0.0) |
+| MODServer | [Go 服务端](MODServer/internal) · [程序入口](MODServer/cmd) · [构建脚本](MODServer/build.ps1) · [配置模板](MODServer/config.example.yaml) | [下载服务端](https://github.com/Ldy8698/RF4-MMFS/releases/tag/MODServer-v1.1.0) |
 
 ## 快速开始
 

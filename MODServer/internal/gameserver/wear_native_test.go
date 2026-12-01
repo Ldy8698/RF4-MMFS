@@ -509,13 +509,41 @@ func TestWear01V24ReceiptAuthority(t *testing.T) {
 	if issued.acceptsReceipt(&proof, endpoint) {
 		t.Fatal("interval crossed the perfect load floor")
 	}
-	issued.Profile, issued.Version, issued.Ratio = lockBCV24R2Profile, 5, .65
-	endpoint.Ratio = .65
+	issued.Profile, issued.Version, issued.Ratio = lockBCV24R2Profile, 5, .55
+	endpoint.Ratio = .55
+	proof.Multiplier = 12
 	if !issued.acceptsReceipt(&proof, endpoint) {
-		t.Fatal("R2.1 receipt at the shared 65% floor was rejected")
+		t.Fatal("R2.1 fixed 12x receipt at 55% was rejected")
 	}
-	endpoint.Ratio = .649
+	endpoint.Ratio = .549
 	if issued.acceptsReceipt(&proof, endpoint) {
 		t.Fatal("R2.1 receipt accepted a below-floor endpoint")
+	}
+	endpoint.Ratio = .55
+	proof.Multiplier = 12.001
+	if issued.acceptsReceipt(&proof, endpoint) {
+		t.Fatal("R2.1 receipt exceeded the fixed peak cap")
+	}
+	issued.PerfectRule, endpoint.PerfectRule = perfectStackRule, perfectStackRule
+	issued.Gear, issued.Sequence, issued.FeedSequence, issued.Pressure = 29, 1, 1, 1
+	for _, multiplier := range []float64{20, 20.1, 21, 32.767} {
+		proof.Multiplier = multiplier
+		issued.Benefit = &proof
+		if !issued.valid() || !issued.acceptsReceipt(&proof, endpoint) {
+			t.Fatalf("3.0 perfect evidence rejected at %g", multiplier)
+		}
+	}
+	proof.Multiplier = 32.768
+	if issued.valid() || issued.acceptsReceipt(&proof, endpoint) {
+		t.Fatal("3.0 perfect evidence exceeded native cap")
+	}
+	proof.Multiplier = 21
+	endpoint.PerfectRule = ""
+	if issued.acceptsReceipt(&proof, endpoint) {
+		t.Fatal("3.0 receipt accepted across two different rules")
+	}
+	issued.PerfectRule = "unknown"
+	if issued.valid() {
+		t.Fatal("unsupported perfect rule accepted")
 	}
 }

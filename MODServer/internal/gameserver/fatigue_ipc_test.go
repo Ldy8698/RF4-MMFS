@@ -16,6 +16,7 @@ import (
 func TestFatigueIPCSessionAndLease(t *testing.T) {
 	s, session, fish, rod, reel := modProductionFixture(t, false)
 	session.localPeer = true
+	s.lockBCV24Enabled = true
 	s.mu.Lock()
 	s.sessions = map[uint64]*Session{session.ID: session}
 	s.mu.Unlock()
@@ -40,6 +41,9 @@ func TestFatigueIPCSessionAndLease(t *testing.T) {
 		if response.StatusCode != want {
 			body, _ := io.ReadAll(response.Body)
 			t.Fatalf("status %d want %d (%s)", response.StatusCode, want, body)
+		}
+		if got := response.Header.Get("X-Perfect-C-Rule"); want == 200 && got != "STACK_20" || want == 403 && got != "" {
+			t.Fatalf("status %d: unexpected perfect rule %q", want, got)
 		}
 		if want == 200 && json.NewDecoder(response.Body).Decode(&d) != nil {
 			t.Fatal("no directive")
