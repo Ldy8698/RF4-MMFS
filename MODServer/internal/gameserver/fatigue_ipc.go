@@ -189,6 +189,7 @@ func (c *fatigueIPC) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// profile before enrolling the live game session.
 		w.Header().Set("X-Lock-BC-Profile", c.server.lockBCV24ProfileID())
 		w.Header().Set("X-Wear-Contract", "5")
+		w.Header().Set("X-Perfect-C-Rule", perfectStackRule)
 		if c.server.finalNativeWear != nil {
 			w.Header().Set("X-Final-Native-Wear", "1")
 		}

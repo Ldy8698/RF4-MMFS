@@ -28,6 +28,7 @@ type nativeWearEvent struct {
 	Benefit         *nativeLockBenefit `json:"lock_benefit,omitempty"`
 	FatigueCapped   bool               `json:"fatigue_capped,omitempty"`
 	PerfectAttempt  uint64             `json:"perfect_attempt,omitempty"`
+	PerfectRule     string             `json:"perfect_rule,omitempty"`
 	ThermalRevision *uint64            `json:"thermal_revision,omitempty"`
 	Temperature     *float64           `json:"temperature,omitempty"`
 }
@@ -55,8 +56,13 @@ type nativeWearLease struct {
 	finalProgress finalWearProgress
 }
 
+const perfectStackRule = "STACK_20"
+
 func (e nativeWearEvent) perfectPeakCap() float64 {
 	if e.Version == 5 && e.Profile == lockBCV24R2Profile {
+		if e.PerfectRule == perfectStackRule {
+			return 32.767
+		}
 		return 12
 	}
 	return 10
@@ -64,13 +70,16 @@ func (e nativeWearEvent) perfectPeakCap() float64 {
 
 func (e nativeWearEvent) perfectReleaseLoad() float64 {
 	if e.Version == 5 && e.Profile == lockBCV24R2Profile {
-		return .65
+		return .55
 	}
 	return .75
 }
 
 func (e nativeWearEvent) valid() bool {
 	v24 := e.Version == 5 && isLockBCV24Profile(e.Profile)
+	if e.PerfectRule != "" && (!v24 || e.Profile != lockBCV24R2Profile || e.PerfectRule != perfectStackRule) {
+		return false
+	}
 	v23 := v24 || e.Version == 4 && e.Profile == lockBCV23Profile
 	v2 := v23 || e.Version == 3 && e.Profile == lockBCV2Profile
 	if (!v2 && ((e.Version != 1 && e.Version != 2) || e.Profile != "FORMAL" || e.Pressure != 0 || e.FatigueCapped)) ||
@@ -132,8 +141,12 @@ func (e nativeWearEvent) acceptsReceipt(b *nativeLockBenefit, endpoint nativeWea
 		return load >= .55 && b.PerfectWrites == 0 && b.valid(7)
 	case "LOCK_PERFECT":
 		floor := e.perfectReleaseLoad()
-		peak := 8 + (e.perfectPeakCap()-8)*min(1., max(0., (e.Ratio-floor)/(.90-floor)))
-		return load >= floor && e.PerfectAttempt > 0 && b.PerfectWrites == b.Writes && b.valid(peak)
+		peak := e.perfectPeakCap()
+		if e.Profile != lockBCV24R2Profile {
+			peak = 8 + (peak-8)*min(1., max(0., (e.Ratio-floor)/(.90-floor)))
+		}
+		return load >= floor && e.PerfectAttempt > 0 && e.PerfectRule == endpoint.PerfectRule &&
+			b.PerfectWrites == b.Writes && b.valid(peak)
 	default:
 		return false
 	}

@@ -27,6 +27,6 @@
 
 升级时，先在 MF Manager 中停用并卸载旧模块，再导入新版 ZIP 并启用。卸载会保留模块配置及日志。
 
-3.0.7 需要配套的高压 3.0 MODServer（支持 `STACK_20`）。
+3.0.7 需要支持 `STACK_20` 的 [MODServer v1.1.0](https://github.com/Ldy8698/RF4-MMFS/releases/tag/MODServer-v1.1.0)。
 
 仅适用于单机离线环境。
